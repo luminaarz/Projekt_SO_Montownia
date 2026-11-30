@@ -1,9 +1,6 @@
 # **PROJEKT SYSTEMY OPERACYJNE**
 
-### **1. LINK DO REPOZYTORIUM PROJEKTU**
-`link tutaj` 
-
-### **2. OPIS ZADANIA** 
+### **1. OPIS ZADANIA** 
 #### **Temat 18 - MONTOWNIA**
 
 W hali produkcyjnej/montowni znajdują się:
