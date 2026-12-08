@@ -1,0 +1,4 @@
+/*
+ Wspolny plik naglowkowy projektu Montownia.
+ Zawiera stale i wspolne dane wykorzystywane przez pozostale programy.
+ */
