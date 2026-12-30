@@ -31,6 +31,15 @@ int main()
     std::cout << "Maksymalny udzwig tasmy: ";
     std::cin >> M;
 
+    std::cout << "\nWczytane parametry: " << std::endl;
+    std::cout << "P = " << P << ", N = " << N << ", L = " << L
+          << ", K = " << K << ", M = " << M << "\n";
+    std::cout << "Podzespoly (okreslone przez warunek zadania): "
+          << "P1 = " << P1 << ", P2 = " << P2
+          << ", P3 = " << P3 << ", P4 = " << P4 << "\n";
+    std::cout << "Wagi wyrobow (okreslone przez warunek zadania): "
+          << "S1 = " << S1 << ", S2 = " << S2 << "\n";
+
     return 0;
 }
 
