@@ -39,7 +39,6 @@ int wczytajLiczbe(){
 
     return liczba;
 }
-}
 
 int main()
 {
@@ -51,27 +50,58 @@ int main()
     int K; //maks. liczba produktow na tasmie
     int M; //maks. udzwig tasmy
 
-    //wprowadzanie danych symulacji
-    std::cout << "Podaj parametry symulacji" << std::endl;
-    std::cout << "Pojemnosc magazynu: ";
+    // wprowadzanie danych symulacji
+    std::cout << "Podaj parametry symulacji:" << std::endl;
+    std::cout << "Pojemnosc magazynu (P): ";
     P = wczytajLiczbe();
-    std::cout << "Laczna liczba ciezarowek: ";
+    std::cout << "Laczna liczba ciezarowek (N): ";
     N = wczytajLiczbe();
-    std::cout << "Ladownosc ciezarowki: ";
+    std::cout << "Ladownosc ciezarowki (L): ";
     L = wczytajLiczbe();
-    std::cout << "Maksymalna liczba produktow na tasmie: ";
+    std::cout << "Maksymalna liczba produktow na tasmie (K): ";
     K = wczytajLiczbe();
-    std::cout << "Maksymalny udzwig tasmy: ";
+    std::cout << "Maksymalny udzwig tasmy (M): ";
     M = wczytajLiczbe();
 
-    std::cout << "\nWczytane parametry: " << std::endl;
-    std::cout << "P = " << P << ", N = " << N << ", L = " << L
-          << ", K = " << K << ", M = " << M << "\n";
-    std::cout << "Podzespoly (okreslone przez warunek zadania): "
-          << "P1 = " << P1 << ", P2 = " << P2
-          << ", P3 = " << P3 << ", P4 = " << P4 << "\n";
-    std::cout << "Wagi wyrobow (okreslone przez warunek zadania): "
-          << "S1 = " << S1 << ", S2 = " << S2 << "\n";
+    //bezpieczny limit ciezarowek
+    if (N > MAX_ciezarowek)
+    {
+        std::cerr << "Blad! Liczba ciezarowek przekracza bezpieczny limit." << std::endl;
+        return 1;
+    }
+
+    // w magazynie musi zmiescic sie co najmniej po jednym podzespole kazdego typu
+    if (P < P1 + P2 + P3 + P4)
+    {
+        std::cerr << "Blad! Pojemnosc magazynu P musi wynosic minimum "
+                  << (P1 + P2 + P3 + P4) << "." << std::endl;
+        return 1;
+    }
+
+    // tasma musi udzwignac przynajmniej jeden ciezszy wyrob ze stanowiska S2
+    if (M < S2)
+    {
+        std::cerr << "Blad! Udzwig tasmy M musi wynosic minimum " << S2 << "." << std::endl;
+        return 1;
+    }
+
+    // warunek z tresci 8 * K > M (nie moze wejsc maks. liczba samych wyrobow S2)
+    if (8 * K <= M)
+    {
+        std::cerr << "Blad! Musi byc spelniony warunek 8 * K > M." << std::endl;
+        return 1;
+    }
+
+
+    std::cout << "\nWczytane parametry:\n";
+    std::cout << "  Pojemnosc magazynu (P): " << P << "\n";
+    std::cout << "  Liczba ciezarowek (N): " << N << "\n";
+    std::cout << "  Ladownosc ciezarowki (L): " << L << "\n";
+    std::cout << "  Maks. liczba produktow na tasmie (K): " << K << "\n";
+    std::cout << "  Maks. udzwig tasmy (M): " << M << "\n";
+    std::cout << "  Rozmiary podzespolow (z warunkow zadania): P1 = " << P1 << ", P2 = " << P2
+              << ", P3 = " << P3 << ", P4 = " << P4 << "\n";
+    std::cout << "  Wagi wyrobow (z warunkow zadania): S1 = " << S1 << ", S2 = " << S2 << "\n";
 
     return 0;
 }
